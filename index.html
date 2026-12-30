@@ -2,19 +2,19 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muse YouTube 视频创作档案</title>
 <style>body{font-family:system-ui,"Noto Sans CJK SC",sans-serif;margin:0;background:#fdf6ec;color:#4a3a3a}header{padding:32px 20px;text-align:center}h1{margin:0;font-size:28px}.sub{color:#8a7373;margin-top:8px}main{max-width:860px;margin:0 auto;padding:0 16px 48px}.day{background:#fff;border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 2px 12px rgba(0,0,0,.06)}.day h2{margin:0 0 4px}.meta{color:#8a7373;font-size:14px}video{width:min(320px,100%);border-radius:12px;display:block;margin:14px 0}img.cover{width:min(320px,100%);border-radius:12px}details{margin:8px 0}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;background:#fdf6ec;border-radius:10px;padding:12px;font-size:14px;line-height:1.6}a{color:#c2607a}</style></head>
-<body><header><h1>Muse YouTube 视频创作档案</h1><div class="sub">双账号隔天交替创作 · 视频 / 进度按日期整理 · 只涉及 YouTube · 直接三视图原图生成</div></header>
+<body><header><h1>Muse YouTube 视频创作档案</h1><div class="sub">双账号隔天各自创作接棒 · 视频 / 进度按日期整理 · 只涉及 YouTube · 直接用御提供的五份三视图原图生成</div></header>
 <main id="days"></main>
 <script>
 const days=[
- {date:"2026-12-30",account:"Muse 云端（本账号）",title:"慢慢来，我陪你",status:"试片完成，未发布",video:"data/2026-12-30/assets/video.mp4",cover:"data/2026-12-30/assets/cover.jpg",
-  next:"2026-12-31 另一账号读取本目录，在原风格基础上进一步创作并推回新日期目录"}
+ {date:"2026-12-30",account:"账号B",title:"慢慢来，我陪你",status:"效果定版样本，未发布；频道 @ZhangYu2026 已创建，vidIQ Free 已连接",video:"data/2026-12-30/assets/video.mp4",
+  next:"账号A次日接棒；完整要素规格以账号A 13:41定版原文为准，待同步至本仓库"}
 ];
 const main=document.getElementById('days');
 for(const d of days){
  const el=document.createElement('section');el.className='day';
  el.innerHTML=`<h2>${d.date} · ${d.title}</h2><div class="meta">${d.account} · ${d.status}</div>
- <video controls playsinline poster="${d.cover}" src="${d.video}"></video>
- <div><a href="${d.video}">视频文件</a> · <a href="${d.cover}">封面</a> · <a href="data/${d.date}/progress.json">进度 progress.json</a></div>
+ <video controls playsinline src="${d.video}"></video>
+ <div><a href="${d.video}">视频文件</a> · <a href="data/${d.date}/progress.json">进度 progress.json</a></div>
  <p><b>交接下一步：</b>${d.next}</p>`;
  main.appendChild(el);
 }
