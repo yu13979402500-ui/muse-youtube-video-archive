@@ -1,0 +1,20 @@
+{
+  "rule": "视频额度用完即停止创作；开工先读本文件，收工更新本账号状态与下次更新时间点",
+  "spec": "单条1分钟以内小短视频；所有创作严格基于5张三视图+视频效果样本",
+  "accounts": [
+    {
+      "account": "账号A",
+      "next_update": "2026-12-31 08:00 Asia/Shanghai",
+      "quota_status": "未核实",
+      "note": "次日接棒；额度以账号A实际核验为准"
+    },
+    {
+      "account": "账号B",
+      "next_update": "2027-01-01 08:00 Asia/Shanghai",
+      "quota_status": "未核实",
+      "note": "每2天08:00备制、20:00质检复盘；额度以账号B实际核验为准"
+    }
+  ],
+  "updated_at": "2026-12-30 15:33 Asia/Shanghai",
+  "updated_by": "账号B"
+}
