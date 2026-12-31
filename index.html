@@ -1,22 +1,48 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muse YouTube 视频创作档案</title>
-<style>body{font-family:system-ui,"Noto Sans CJK SC",sans-serif;margin:0;background:#fdf6ec;color:#4a3a3a}header{padding:32px 20px;text-align:center}h1{margin:0;font-size:28px}.sub{color:#8a7373;margin-top:8px}main{max-width:860px;margin:0 auto;padding:0 16px 48px}.day{background:#fff;border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 2px 12px rgba(0,0,0,.06)}.day h2{margin:0 0 4px}.meta{color:#8a7373;font-size:14px}video{width:min(320px,100%);border-radius:12px;display:block;margin:14px 0}img.cover{width:min(320px,100%);border-radius:12px}details{margin:8px 0}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;background:#fdf6ec;border-radius:10px;padding:12px;font-size:14px;line-height:1.6}a{color:#c2607a}</style></head>
-<body><header><h1>Muse YouTube 视频创作档案</h1><div class="sub">双账号隔天各自创作接棒 · 视频 / 进度按日期整理 · 只涉及 YouTube · 直接用御提供的五份三视图原图生成</div></header>
-<main id="days"></main>
-<script>
-const days=[
- {date:"2026-12-30",account:"账号B",title:"慢慢来，我陪你",status:"效果定版样本，未发布；频道 @ZhangYu2026 已创建，vidIQ Free 已连接",video:"data/2026-12-30/assets/video.mp4",
-  next:"账号A次日接棒；完整要素规格以账号A 13:41定版原文为准，已同步至本仓库（完整要素规格_定版原文.md）"}
-];
-const main=document.getElementById('days');
-for(const d of days){
- const el=document.createElement('section');el.className='day';
- el.innerHTML=`<h2>${d.date} · ${d.title}</h2><div class="meta">${d.account} · ${d.status}</div>
- <video controls playsinline src="${d.video}"></video>
- <div><a href="${d.video}">视频文件</a> · <a href="data/${d.date}/progress.json">进度 progress.json</a></div>
- <p><b>交接下一步：</b>${d.next}</p>`;
- main.appendChild(el);
-}
-document.querySelectorAll('pre[data-src]').forEach(async p=>{try{p.textContent=await(await fetch(p.dataset.src)).text()}catch(e){p.textContent='（本地打开时请通过网页服务查看，或直接打开仓库文件）'}});
-</script></body></html>
+<style>
+body{font-family:system-ui,"Noto Sans CJK SC",sans-serif;margin:0;background:#fdf6ec;color:#4a3a3a}
+header{padding:32px 20px;text-align:center}
+h1{margin:0;font-size:28px}
+.sub{color:#8a7373;margin-top:8px}
+main{max-width:860px;margin:0 auto;padding:0 16px 48px}
+.day{background:#fff;border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.day h2{margin:0 0 4px}
+.meta{color:#8a7373;font-size:14px}
+video,img.cover{width:min(320px,100%);border-radius:12px;display:block;margin:14px 0}
+a{color:#c2607a}
+</style>
+</head>
+<body>
+<header>
+<h1>Muse YouTube 视频创作档案</h1>
+<div class="sub">双账号隔天各自创作接棒 · 视频 / 进度按日期整理 · 只涉及 YouTube · 直接用御提供的五份三视图原图生成</div>
+</header>
+<main>
+<section class="day">
+<h2>2026-12-31 · 今年没做完的，明天继续</h2>
+<div class="meta">账号A · 早间备制完成，关键帧待御确认，未生成视频、未发布</div>
+<img class="cover" src="data/2026-12-31/assets/cover.jpg" alt="2026-12-31 封面稿">
+<div>
+<a href="data/2026-12-31/assets/keyframe.webp">关键帧</a> ·
+<a href="data/2026-12-31/选题评分表.md">选题评分表</a> ·
+<a href="data/2026-12-31/三视图与音色参数.md">三视图与音色参数</a> ·
+<a href="data/2026-12-31/封面模板.md">封面模板</a> ·
+<a href="data/2026-12-31/progress.json">进度 progress.json</a>
+</div>
+<p><b>交接下一步：</b>御确认关键帧后生成视频；账号B 2027-01-01 接棒。</p>
+</section>
+<section class="day">
+<h2>2026-12-30 · 慢慢来，我陪你</h2>
+<div class="meta">账号B · 效果定版样本，未发布；频道 @ZhangYu2026 已创建，vidIQ Free 已连接</div>
+<video controls playsinline src="data/2026-12-30/assets/video.mp4"></video>
+<div><a href="data/2026-12-30/assets/video.mp4">视频文件</a> · <a href="data/2026-12-30/progress.json">进度 progress.json</a></div>
+<p><b>交接下一步：</b>账号A次日接棒；完整要素规格以账号A 13:41定版原文为准，已同步至本仓库（完整要素规格_定版原文.md）</p>
+</section>
+</main>
+</body>
+</html>
