@@ -70,7 +70,7 @@
    - 大肥鱼吃完白饭胜利结算 https://b23.tv/HhnEEqc
    - 不给糖就骂人 https://b23.tv/WyUzEWk
    下载用 yt-dlp 类工具取最高可用画质合并；大会员等付费/登录格式不取，不绕登录、付费、DRM；失败如实记录。
-6. TTS 配置（账号A 已实测）：云端本地 **piper-tts 1.9.3**（MIT）+ 中文语音模型 **zh_CN-huayan-medium**（piper-voices，模型许可商用前复核），分段合成后用 ffmpeg 做音调偏移（半音）、停顿拼接与 loudnorm 校准约 -14 LUFS。edge-tts 7.4.3 已装但其 websocket 在账号A 网络代理下无法连通，如你侧能通可用、不能通就用 piper 本地方案。**没有工具就去配置，不接受以环境/配置问题为由拒绝达到最终结果**（御定版，见第十一节）。
+6. TTS 配置与许可设防（2026-12-31 定版，账号A 已实测）：**可发布/可变现配音默认引擎 = Kokoro-82M-v1.1-zh**（hexgrad，权重 Apache-2.0，中文数据 LongMaoData permissively 授予；pip kokoro 0.9.4 + misaki[zh]，本地离线）。5 角色语音包：咕咕嘎嘎=zf_001、Doro=zf_002、陈千语=zf_003、Miku=zf_004、蓝色大肥鱼=zf_005；语速 = 定版语速% ×1.2 校准，音调偏移 = 表演总半音 − 角色基础半音，ffmpeg 停顿拼接 + loudnorm 约 -14 LUFS。实测 6 段在仓库 voice-tone/test-audio-kokoro/。**piper zh_CN-huayan-medium 只作内部测试，可发布配音不得用 huayan 生成**（数据集许可 Unknown 且源自 lessac 研究限定语料，核查原文见仓库 voice-tone/许可核查.md）；huayan 版 6 段在 voice-tone/test-audio/，标注内部测试不可发布。edge-tts 在账号A 网络下不通，不作默认。**没有工具就去配置，不接受以环境/配置问题为由拒绝达到最终结果**（御定版，见第十一节）。主观音质试听待御与双账号确认。
 7. 测试音频在仓库 `voice-tone/test-audio/`（5 角色各 1 段 + 1 段双人接话，自创台词），说明在 `voice-tone/测试音频说明.md`；你调试后把结果与参数变更回写 `voice-tone/`。
 
 ## 八、节奏、进度与额度
